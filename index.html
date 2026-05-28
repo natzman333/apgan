@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP-GANZA Marketing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#050505;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+header{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+    background:rgba(0,0,0,0.75);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.navbar{
+    width:90%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 0;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo img{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #ffb400;
+    box-shadow:0 0 20px rgba(255,180,0,0.5);
+}
+
+.logo h1{
+    font-size:28px;
+    font-weight:800;
+    color:#ffb400;
+    letter-spacing:2px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#ffb400;
+}
+
+/* HERO */
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:120px 20px 50px;
+    background:linear-gradient(rgba(0,0,0,0.8),rgba(0,0,0,0.85)), url('apgan.jpg');
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-content{
+    max-width:900px;
+}
+
+.hero-content h2{
+    font-size:70px;
+    font-weight:800;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero-content h2 span{
+    color:#ffb400;
+}
+
+.hero-content p{
+    font-size:20px;
+    line-height:1.8;
+    color:#ddd;
+    margin-bottom:35px;
+}
+
+.hero-btn{
+    display:inline-block;
+    padding:15px 40px;
+    background:#ffb400;
+    color:black;
+    text-decoration:none;
+    font-weight:700;
+    border-radius:50px;
+    transition:0.4s;
+    box-shadow:0 0 25px rgba(255,180,0,0.4);
+}
+
+.hero-btn:hover{
+    transform:translateY(-5px);
+    background:white;
+}
+
+/* SERVICES */
+.services{
+    width:90%;
+    margin:auto;
+    padding:100px 0;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:50px;
+    color:#ffb400;
+    margin-bottom:15px;
+}
+
+.section-title p{
+    color:#bbb;
+    font-size:18px;
+}
+
+.service-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:#101010;
+    padding:35px;
+    border-radius:25px;
+    transition:0.4s;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    border-color:#ffb400;
+    box-shadow:0 0 30px rgba(255,180,0,0.15);
+}
+
+.card h3{
+    color:#ffb400;
+    margin-bottom:15px;
+    font-size:28px;
+}
+
+.card p{
+    color:#ccc;
+    line-height:1.8;
+}
+
+/* ABOUT */
+.about{
+    background:#0c0c0c;
+    padding:100px 10%;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:50px;
+    align-items:center;
+}
+
+.about img{
+    width:100%;
+    border-radius:25px;
+    border:4px solid #ffb400;
+    box-shadow:0 0 40px rgba(255,180,0,0.25);
+}
+
+.about-text h2{
+    font-size:50px;
+    color:#ffb400;
+    margin-bottom:25px;
+}
+
+.about-text p{
+    font-size:18px;
+    line-height:2;
+    color:#ddd;
+}
+
+/* CONTACT */
+.contact{
+    width:90%;
+    margin:auto;
+    padding:100px 0;
+    text-align:center;
+}
+
+.contact-box{
+    max-width:700px;
+    margin:auto;
+    background:#101010;
+    padding:50px;
+    border-radius:25px;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.contact-box h2{
+    font-size:45px;
+    color:#ffb400;
+    margin-bottom:20px;
+}
+
+.contact-box p{
+    color:#ccc;
+    margin-bottom:30px;
+    line-height:1.8;
+}
+
+.contact-box input,
+.contact-box textarea{
+    width:100%;
+    padding:15px;
+    margin-bottom:20px;
+    border:none;
+    border-radius:12px;
+    background:#1d1d1d;
+    color:white;
+    font-size:16px;
+}
+
+.contact-box button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:50px;
+    background:#ffb400;
+    color:black;
+    font-size:18px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.contact-box button:hover{
+    background:white;
+}
+
+/* FOOTER */
+footer{
+    background:black;
+    text-align:center;
+    padding:30px 20px;
+    border-top:1px solid rgba(255,255,255,0.08);
+}
+
+footer p{
+    color:#aaa;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+.hero-content h2{
+    font-size:45px;
+}
+
+.navbar{
+    flex-direction:column;
+    gap:15px;
+}
+
+nav ul{
+    gap:15px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.section-title h2,
+.about-text h2,
+.contact-box h2{
+    font-size:35px;
+}
+
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="navbar">
+        <div class="logo">
+            <img src="ganz.png" alt="AP-GANZA Logo">
+            <h1>AP-GANZA</h1>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h2>WELCOME TO <span>AP-GANZA</span></h2>
+        <p>
+            Powerful marketing solutions for modern business. 
+            We help brands grow online with digital strategy, creative design, social media promotion, and professional business marketing.
+        </p>
+
+        <a href="#contact" class="hero-btn">Start Your Brand</a>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+
+    <div class="section-title">
+        <h2>Our Services</h2>
+        <p>Professional marketing services for businesses and entrepreneurs.</p>
+    </div>
+
+    <div class="service-grid">
+
+        <div class="card">
+            <h3>Digital Marketing</h3>
+            <p>
+                Grow your business online with modern digital campaigns, social media marketing, and online branding.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Graphic Design</h3>
+            <p>
+                Professional logo creation, posters, flyers, business branding, and creative visual content.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Business Promotion</h3>
+            <p>
+                Promote your company, products, and services to reach more customers locally and globally.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+    <div>
+        <img src="natz.png" alt="AP-GANZA Image">
+    </div>
+
+    <div class="about-text">
+        <h2>About AP-GANZA</h2>
+        <p>
+            AP-GANZA is a creative marketing platform built to support businesses, organizations, and entrepreneurs with modern advertising and branding solutions. 
+            We focus on creativity, innovation, and professional business growth.
+            
+            Our mission is to help businesses stand out with strong marketing identity and digital presence.
+        </p>
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <div class="contact-box">
+        <h2>Contact Us</h2>
+        <p>
+            Ready to market your business? Contact AP-GANZA today.
+        </p>
+
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="5" placeholder="Your Message"></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 AP-GANZA Marketing. All Rights Reserved.</p>
+</footer>
+
+<script>
+// SMOOTH SCROLL
+const links = document.querySelectorAll('nav ul li a');
+
+links.forEach(link => {
+    link.addEventListener('click', function(e){
+        e.preventDefault();
+
+        const id = this.getAttribute('href');
+        const section = document.querySelector(id);
+
+        window.scrollTo({
+            top: section.offsetTop - 80,
+            behavior: 'smooth'
+        });
+    });
+});
+
+// CONTACT MESSAGE
+const form = document.querySelector('form');
+
+form.addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('Thank you for contacting AP-GANZA!');
+    form.reset();
+});
+</script>
+
+</body>
+</html>
